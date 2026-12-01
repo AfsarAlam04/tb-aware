@@ -9,7 +9,8 @@ export const PRESENTATION_SECTIONS = [
   { id: 'diagnosis', num: '08', label: 'Diagnosis', dark: false },
   { id: 'treatment', num: '09', label: 'Treatment', dark: false },
   { id: 'prevention', num: '10', label: 'Prevention', dark: false },
-  { id: 'conclusion', num: '11', label: 'Conclusion', dark: true },
+  { id: 'gratitude', num: '11', label: 'Gratitude', dark: false },
+  { id: 'conclusion', num: '12', label: 'Conclusion', dark: true },
 ];
 
 export const CLINICAL_SYMPTOMS = [

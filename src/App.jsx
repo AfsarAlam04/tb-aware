@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
 import { PRESENTATION_SECTIONS } from './data/presentationData';
 import { RightNav } from './components/RightNav';
 import {
@@ -19,13 +18,13 @@ import {
 import {
   TreatmentSection,
   PreventionSection,
+  GratitudeSection,
   ConclusionSection,
 } from './sections/Part4TreatmentAndConclusion';
 
 export default function App() {
   const [activeId, setActiveId] = useState(PRESENTATION_SECTIONS[0].id);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [showPlaceholders, setShowPlaceholders] = useState(true);
 
   const navigateToSection = useCallback((id) => {
     const el = document.getElementById(id);
@@ -93,8 +92,6 @@ export default function App() {
           e.preventDefault();
           navigateToSection(PRESENTATION_SECTIONS[idx - 1].id);
         }
-      } else if (e.key.toLowerCase() === 'h') {
-        setShowPlaceholders((prev) => !prev);
       }
     };
 
@@ -120,16 +117,6 @@ export default function App() {
           <span className="pres-brand-dot" aria-hidden="true" />
           <span>TB AWARE</span>
         </a>
-
-        <button
-          type="button"
-          className="pres-utility-btn"
-          onClick={() => setShowPlaceholders((prev) => !prev)}
-          title="Toggle image placeholder tags (Shortcut: H)"
-        >
-          {showPlaceholders ? <Eye size={13} /> : <EyeOff size={13} />}
-          <span>{showPlaceholders ? 'Tags: On' : 'Tags: Clean'}</span>
-        </button>
       </div>
 
       <RightNav
@@ -139,19 +126,17 @@ export default function App() {
       />
 
       <main className="presentation-main">
-        <HeroSection
-          showPlaceholders={showPlaceholders}
-          onNavigate={navigateToSection}
-        />
-        <UnderstandingSection showPlaceholders={showPlaceholders} />
-        <NormalPhysiologySection showPlaceholders={showPlaceholders} />
-        <PathogenesisSection showPlaceholders={showPlaceholders} />
-        <LatentVsActiveSection showPlaceholders={showPlaceholders} />
+        <HeroSection onNavigate={navigateToSection} />
+        <UnderstandingSection />
+        <NormalPhysiologySection />
+        <PathogenesisSection />
+        <LatentVsActiveSection />
         <PhysiologyImpactSection />
         <ClinicalSection />
-        <DiagnosisSection showPlaceholders={showPlaceholders} />
-        <TreatmentSection showPlaceholders={showPlaceholders} />
-        <PreventionSection showPlaceholders={showPlaceholders} />
+        <DiagnosisSection />
+        <TreatmentSection />
+        <PreventionSection />
+        <GratitudeSection />
         <ConclusionSection />
       </main>
     </>

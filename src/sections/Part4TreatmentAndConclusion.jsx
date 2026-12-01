@@ -169,6 +169,78 @@ export function PreventionSection({ showPlaceholders }) {
   );
 }
 
+export function GratitudeSection() {
+  const qualities = [
+    {
+      term: 'Crystal Clear Physiology',
+      desc: 'Turns intricate Normal Physiology mechanisms into intuitive, lasting clinical understanding.',
+    },
+    {
+      term: 'Hands-on Microscopy & Lab Guidance',
+      desc: 'Guides practical microscopy sessions—such as examining Caseous Pneumonia (TB) slides—with patience, humor, and genuine care.',
+    },
+    {
+      term: 'Creative Active Learning',
+      desc: 'Encourages interactive presentations, visual thinking, and meaningful public health awareness.',
+    },
+    {
+      term: 'Dedicated Mentorship at AZMU',
+      desc: 'Honored as Best Teacher of Central Asia for inspiring and shaping compassionate future physicians.',
+    },
+  ];
+
+  return (
+    <section
+      id="gratitude"
+      className="pres-section"
+      aria-labelledby="gratitude-title"
+    >
+      <div className="pres-inner">
+        <SectionHeader
+          number="11"
+          eyebrow="Mentor Dedication · AZMU"
+          title={<span id="gratitude-title">With Gratitude to Our Mentor</span>}
+          lead="Ykyval Taalaibekovna Taalaibekova (Таалайбекова Ыкывал Таалайбековна) — Normal Physiology Mentor at AZMU and recipient of the Best Teacher of Central Asia distinction."
+        />
+
+        <div className="split-grid split-grid--45-55">
+          <Reveal>
+            <MedicalFigure id="TEACHER_MENTOR" />
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <div>
+              <span className="mono-tag mono-tag--crimson">BEST TEACHER OF CENTRAL ASIA</span>
+              <h3 className="editorial-h3" style={{ marginTop: '0.9rem', fontSize: '1.65rem' }}>
+                &ldquo;Guiding Future Doctors with Wisdom, Warmth &amp; Excellence.&rdquo;
+              </h3>
+
+              <ul className="editorial-list" style={{ marginTop: '1.25rem' }}>
+                {qualities.map((q) => (
+                  <li key={q.term}>
+                    <div className="editorial-list-term">{q.term}</div>
+                    <p className="editorial-list-desc">{q.desc}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="clinical-note">
+                <strong>Dear Ykyval Taalaibekovna Taalaibekova,</strong> thank you for inspiring{' '}
+                <strong>Group 32</strong> to think creatively, master Normal Physiology with joy,
+                and care deeply about public health. Your kindness and excellence make every class
+                unforgettable.
+                <div style={{ marginTop: '0.6rem', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  — Dedicated with gratitude by Group 32 · Normal Physiology · AZMU
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ConclusionSection() {
   const takeaways = [
     'TB is an airborne infectious disease caused by Mycobacterium tuberculosis that primarily targets the lungs.',
@@ -210,7 +282,7 @@ export function ConclusionSection() {
       <div className="pres-inner">
         <Reveal>
           <div className="section-eyebrow">
-            <span>11</span>
+            <span>12</span>
             <span className="section-eyebrow-rule" aria-hidden="true" />
             <span>Conclusion &amp; Authoritative Sources</span>
           </div>

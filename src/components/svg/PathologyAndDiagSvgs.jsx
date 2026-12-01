@@ -182,3 +182,22 @@ export function GenericLabSvg({ title, subtitle }) {
     </svg>
   );
 }
+
+export function TeacherPortraitSvg() {
+  return (
+    <svg viewBox="0 0 360 450" width="100%" height="100%" role="img" aria-label="Portrait frame for Ykyval Taalaibekovna Taalaibekova">
+      <rect x="18" y="18" width="324" height="414" rx="4" fill="#faf7f2" stroke="#8b1e2d" strokeOpacity="0.28" strokeWidth="1.5" />
+      <circle cx="180" cy="158" r="52" fill="#ebe3d5" stroke="#8b1e2d" strokeWidth="1.8" />
+      <path d="M96 318 C102 252, 138 228, 180 228 C222 228, 258 252, 264 318 Z" fill="#ebe3d5" stroke="#8b1e2d" strokeWidth="1.8" />
+      <text x="180" y="362" textAnchor="middle" fontFamily="Cormorant Garamond, Georgia, serif" fontSize="18" fontWeight="600" fill="#1c1917">
+        Ykyval Taalaibekovna Taalaibekova
+      </text>
+      <text x="180" y="384" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#8b1e2d">
+        NORMAL PHYSIOLOGY MENTOR · AZMU
+      </text>
+      <text x="180" y="408" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fill="#706960">
+        Place photo at public/image-assets/ykyval-taalaibekovna.jpg
+      </text>
+    </svg>
+  );
+}

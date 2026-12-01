@@ -45,12 +45,12 @@ export function HeroSection({ showPlaceholders, onNavigate }) {
           <Reveal delay={0.26}>
             <div className="hero-meta-bar">
               <div>
-                <span className="hero-meta-label">Presenter</span>
-                <span className="hero-meta-value">[Presenter Name — Medical Student]</span>
+                <span className="hero-meta-label">Group Number</span>
+                <span className="hero-meta-value">Group 32</span>
               </div>
               <div>
-                <span className="hero-meta-label">Course / Forum</span>
-                <span className="hero-meta-value">[University Classroom Seminar]</span>
+                <span className="hero-meta-label">Subject</span>
+                <span className="hero-meta-value">Normal Physiology</span>
               </div>
               <div>
                 <span className="hero-meta-label">Navigation</span>

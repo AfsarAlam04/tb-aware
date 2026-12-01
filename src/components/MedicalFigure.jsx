@@ -15,6 +15,7 @@ import {
   ChestXraySvg,
   ZiehlNeelsenSvg,
   GenericLabSvg,
+  TeacherPortraitSvg,
 } from './svg/PathologyAndDiagSvgs';
 
 function renderFallbackSvg(id) {
@@ -53,6 +54,8 @@ function renderFallbackSvg(id) {
       return <GenericLabSvg title="BCG IMMUNIZATION" subtitle="Pediatric severe TB protection" />;
     case 'TB_PREVENTION':
       return <GenericLabSvg title="INFECTION CONTROL" subtitle="Ventilation, hygiene & N95/FFP2" />;
+    case 'TEACHER_MENTOR':
+      return <TeacherPortraitSvg />;
     default:
       return <GenericLabSvg title={id} subtitle="Medical visual placeholder" />;
   }
@@ -63,7 +66,7 @@ function renderFallbackSvg(id) {
  * or falls back seamlessly to a labeled scientific SVG diagram with identifiable
  * placeholder metadata so the presenter can replace assets easily later.
  */
-export function MedicalFigure({ id, showPlaceholders = true, customCaption }) {
+export function MedicalFigure({ id, customCaption }) {
   const entry = IMAGE_REGISTRY[id];
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -90,18 +93,10 @@ export function MedicalFigure({ id, showPlaceholders = true, customCaption }) {
             {renderFallbackSvg(entry.id)}
           </div>
         )}
-
-        {!hasSuppliedImage && showPlaceholders && (
-          <>
-            <span className="med-placeholder-badge">{entry.placeholderTag}</span>
-            <span className="med-placeholder-path">{entry.suggestedPath}</span>
-          </>
-        )}
       </div>
 
       <figcaption className="med-figure-caption">
         <span>{customCaption || entry.caption}</span>
-        <span className="med-figure-code">{entry.id}</span>
       </figcaption>
     </figure>
   );

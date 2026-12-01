@@ -92,7 +92,7 @@ export function RightNav({ activeId, progress, onNavigate }) {
         >
           <List size={14} />
           <span>
-            {activeSection?.num} / 11 · {activeSection?.label}
+            {activeSection?.num} / {PRESENTATION_SECTIONS.length} · {activeSection?.label}
           </span>
         </button>
 
