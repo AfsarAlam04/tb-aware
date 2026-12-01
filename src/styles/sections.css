@@ -1,0 +1,583 @@
+/* Section-specific editorial layouts */
+
+/* 01. Hero */
+.hero-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(5.5rem, 10vw, 7rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+  background: radial-gradient(circle at 78% 30%, rgba(139, 30, 45, 0.06) 0%, transparent 55%),
+    var(--bg-ivory);
+}
+
+.hero-grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 940px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.hero-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--text-hero);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-xl);
+  line-height: 1.3;
+  color: var(--accent-crimson);
+  margin: 0 0 1.5rem;
+  max-width: 34ch;
+}
+
+.hero-intro {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 50ch;
+  margin: 0 0 2.25rem;
+}
+
+.hero-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.hero-meta-label {
+  display: block;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.hero-meta-value {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.scroll-cue:hover {
+  color: var(--accent-crimson);
+}
+
+/* 02. Understanding TB */
+.transmission-strip {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.transmission-steps {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 780px) {
+  .transmission-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+.step-rule-card {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--accent-crimson);
+}
+
+.step-rule-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent-crimson);
+  margin-bottom: 0.35rem;
+}
+
+/* 03. Normal Respiratory Physiology */
+.physiology-figures {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 860px) {
+  .physiology-figures {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+  }
+}
+
+.physiology-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* 04. Pathogenesis Four-Stage Journey */
+.stages-journey {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .stages-journey {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.stage-node {
+  position: relative;
+  padding: 1.5rem 1.35rem;
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--accent-crimson);
+  background: var(--bg-ivory);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stage-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-crimson);
+}
+
+.stage-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.stage-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pathogenesis-figures {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 860px) {
+  .pathogenesis-figures {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+/* 05. Latent vs Active Comparison */
+.comparison-table {
+  display: grid;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-ivory);
+}
+
+@media (min-width: 780px) {
+  .comparison-table {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.comparison-col {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.comparison-col--latent {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 780px) {
+  .comparison-col--latent {
+    border-bottom: 0;
+    border-right: 1px solid var(--border-hairline);
+  }
+}
+
+.comparison-col--active {
+  background: linear-gradient(180deg, rgba(139, 30, 45, 0.045) 0%, transparent 100%);
+}
+
+.comparison-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.comparison-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.comparison-figures {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 860px) {
+  .comparison-figures {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 06. Effects on Respiratory Physiology */
+.physio-effects-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 760px) {
+  .physio-effects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 2.5rem;
+  }
+}
+
+.physio-effect-item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.physio-effect-item--wide {
+  grid-column: 1 / -1;
+}
+
+.physio-compare-strip {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.5rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-ivory);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 820px) {
+  .physio-compare-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* 07. Clinical Manifestations */
+.clinical-layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 920px) {
+  .clinical-layout {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 3.5rem;
+  }
+}
+
+.symptom-group {
+  margin-bottom: 1.75rem;
+}
+
+.symptom-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 560px) {
+  .symptom-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.symptom-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.symptom-item:hover,
+.symptom-item.is-selected {
+  border-color: var(--accent-crimson);
+  background: var(--accent-crimson-soft);
+}
+
+.symptom-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.symptom-desc {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* 08. Diagnosis */
+.diagnosis-grid {
+  display: grid;
+  gap: 1.75rem;
+  margin-bottom: 2.75rem;
+}
+
+@media (min-width: 780px) {
+  .diagnosis-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 2.75rem;
+  }
+}
+
+@media (min-width: 1040px) {
+  .diagnosis-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.diag-item {
+  padding-top: 1.15rem;
+  border-top: 2px solid var(--border-strong);
+}
+
+.diag-item-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-crimson);
+  margin-bottom: 0.4rem;
+}
+
+.diag-gallery {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 780px) {
+  .diag-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.diag-gallery--secondary {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 780px) {
+  .diag-gallery--secondary {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 09. Treatment */
+.regimen-timeline {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+}
+
+@media (min-width: 720px) {
+  .regimen-timeline {
+    grid-template-columns: 1fr 1.25fr;
+  }
+}
+
+.regimen-phase {
+  padding: 1.35rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-ivory);
+}
+
+.regimen-phase--intensive {
+  border-left: 4px solid var(--accent-crimson);
+}
+
+.regimen-phase--continuation {
+  border-left: 4px solid var(--accent-blue);
+}
+
+.drug-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.drug-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.25rem 0.55rem;
+  background: var(--bg-beige);
+  border-radius: 2px;
+  color: var(--text-primary);
+}
+
+/* 10. Prevention Checklist */
+.prevention-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.prevention-checklist li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.prevention-icon {
+  color: var(--accent-crimson);
+  margin-top: 0.15rem;
+}
+
+.prevention-figures {
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* 11. Conclusion & References */
+.conclusion-headline {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 1.5rem + 2.7vw, 3.85rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  margin: 0 0 2rem;
+}
+
+.takeaways-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-block: 2.25rem 3rem;
+}
+
+@media (min-width: 780px) {
+  .takeaways-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.takeaway-item {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-on-dark);
+  font-size: var(--text-sm);
+  color: var(--text-on-dark-muted);
+}
+
+.takeaway-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #e8949f;
+  margin-bottom: 0.45rem;
+}
+
+.references-block {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-on-dark);
+}
+
+.references-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 780px) {
+  .references-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 2.5rem;
+  }
+}
+
+.references-list a {
+  color: #f3d7db;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.references-list a:hover {
+  color: #ffffff;
+}
