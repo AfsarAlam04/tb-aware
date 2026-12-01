@@ -11,7 +11,7 @@ export function HeroSection({ onNavigate }) {
         <div>
           <div className="hero-labels">
             <span className="mono-tag mono-tag--crimson">NORMAL PHYSIOLOGY</span>
-            <span className="mono-tag">SECTION 01 · MEDICAL PRESENTATION</span>
+            <span className="mono-tag">MEDICAL PRESENTATION</span>
           </div>
 
           <h1 className="hero-title">
