@@ -86,23 +86,22 @@ export function TreatmentSection() {
           eyebrow="Pharmacotherapy"
           title="Principles of Treatment"
           titleId="treatment-title"
-          lead="Effective tuberculosis therapy relies on multi-drug combinations sustained long enough to eradicate both rapidly dividing bacilli and slowly persistent subpopulations."
+          lead="TB treatment uses a combination of antibiotics over several months to kill all bacteria and prevent resistance."
         />
 
         <div className="split-grid split-grid--55-45">
           <div>
-            <h3 className="editorial-h3">Standard Drug-Susceptible Pulmonary TB Framework</h3>
+            <h3 className="editorial-h3">Standard Drug-Susceptible Lung TB</h3>
             <p className="editorial-p">
-              Single-agent therapy rapidly selects for spontaneous drug-resistant mutants.
-              Combination therapy prevents resistance and achieves high cure rates when completed
-              in full.
+              Using multiple drugs together stops bacteria from developing resistance and leads to
+              cure when the full course is completed.
             </p>
 
             <div className="regimen-timeline" data-depth-card>
               <div className="regimen-phase regimen-phase--intensive">
-                <div className="editorial-list-term">Intensive Phase · Commonly 2 Months</div>
+                <div className="editorial-list-term">Intensive Phase · 2 Months</div>
                 <p className="editorial-list-desc">
-                  Rapidly reduces bacillary load and contagiousness using four first-line agents:
+                  Quickly kills active bacteria and lowers spread using four drugs:
                 </p>
                 <div className="drug-pills">
                   <span className="drug-pill">Isoniazid (H)</span>
@@ -114,10 +113,10 @@ export function TreatmentSection() {
 
               <div className="regimen-phase regimen-phase--continuation">
                 <div className="editorial-list-term" style={{ color: '#2f5470' }}>
-                  Continuation Phase · Commonly 4 Months
+                  Continuation Phase · 4 Months
                 </div>
                 <p className="editorial-list-desc">
-                  Eliminates residual dormant bacilli to prevent relapse:
+                  Clears remaining dormant bacteria to prevent relapse:
                 </p>
                 <div className="drug-pills">
                   <span className="drug-pill">Isoniazid (H)</span>
@@ -128,34 +127,31 @@ export function TreatmentSection() {
 
             <ul className="editorial-list" data-stagger-group>
               <li data-stagger-item>
-                <div className="editorial-list-term">DOTS &amp; Patient-Centered Support</div>
+                <div className="editorial-list-term">DOTS Support</div>
                 <p className="editorial-list-desc">
-                  Directly Observed Treatment (DOTS) and structured adherence support help patients
-                  complete prolonged regimens safely while monitoring for adverse effects.
+                  Directly Observed Treatment (DOTS) supports patients so they complete every dose
+                  safely.
                 </p>
               </li>
               <li data-stagger-item>
-                <div className="editorial-list-term">Why Premature Cessation Is Dangerous</div>
+                <div className="editorial-list-term">Never Stop Early</div>
                 <p className="editorial-list-desc">
-                  Stopping antibiotics early once symptoms improve allows surviving bacilli to
-                  regrow, leading to treatment failure, relapse, and acquired drug resistance.
+                  Stopping medicines once symptoms fade lets surviving bacteria regrow and become
+                  drug-resistant.
                 </p>
               </li>
               <li data-stagger-item>
                 <div className="editorial-list-term">Multidrug-Resistant TB (MDR-TB)</div>
                 <p className="editorial-list-desc">
-                  Defined by resistance to at least <strong>isoniazid and rifampicin</strong>,
-                  MDR-TB requires specialized second-line regimens guided by rapid molecular and
-                  culture-based susceptibility testing.
+                  TB resistant to <strong>isoniazid and rifampicin</strong> needs specialized
+                  second-line medicines guided by lab testing.
                 </p>
               </li>
             </ul>
 
             <div className="clinical-note">
-              <strong>Clinical Guidance Note:</strong> Actual drug combinations and treatment
-              duration depend on the individual patient&apos;s clinical status, site of disease,
-              drug susceptibility profile, comorbidities, and current national or WHO guidelines.
-              No single regimen is appropriate for every TB patient.
+              <strong>Note:</strong> Exact drugs and duration depend on the patient&apos;s health,
+              drug-sensitivity results, and national/WHO guidelines.
             </div>
           </div>
 
@@ -169,24 +165,24 @@ export function TreatmentSection() {
 export function PreventionSection() {
   const measures = [
     {
-      title: 'Early Diagnosis & Prompt Appropriate Treatment',
-      desc: 'Rapidly identifying infectious cases and initiating effective therapy is the single most impactful measure to render patients non-infectious and halt transmission.',
+      title: 'Early Diagnosis & Treatment',
+      desc: 'Finding and treating active cases quickly stops bacteria from spreading to others.',
     },
     {
       title: 'BCG Vaccination',
-      desc: 'Bacillus Calmette–Guérin (BCG) immunization in infancy protects young children against severe disseminated forms such as miliary TB and tuberculous meningitis.',
+      desc: 'Given in infancy to protect young children from severe TB like miliary TB and TB meningitis.',
     },
     {
-      title: 'Close-Contact Screening & Preventive Therapy',
-      desc: 'Evaluating household and close contacts enables early case detection and provides TB preventive treatment (TPT) to eligible individuals with latent infection.',
+      title: 'Contact Screening & Preventive Therapy',
+      desc: 'Checking close household contacts and offering preventive medicine when eligible.',
     },
     {
-      title: 'Adequate Ventilation & Airflow Control',
-      desc: 'Natural cross-ventilation, mechanical air changes, and negative-pressure isolation rooms dilute and remove airborne droplet nuclei.',
+      title: 'Good Ventilation',
+      desc: 'Fresh airflow dilutes and clears airborne droplets indoors.',
     },
     {
-      title: 'Respiratory Hygiene & Healthcare Masks',
-      desc: 'Cough etiquette, surgical masks for infectious patients during transport, and fit-tested particulate respirators (e.g., N95/FFP2) for healthcare workers reduce inhalation exposure.',
+      title: 'Cough Hygiene & Masks',
+      desc: 'Covering coughs and using N95/FFP2 respirators in clinics lowers airborne exposure.',
     },
   ];
 
@@ -202,7 +198,7 @@ export function PreventionSection() {
           eyebrow="Public Health & Infection Control"
           title="Prevention & Public Health"
           titleId="prevention-title"
-          lead="Interrupting tuberculosis transmission requires combining timely clinical care with preventive therapy, immunization, and airborne infection control."
+          lead="Stopping TB requires early treatment, vaccination, contact screening, and clean airflow."
         />
 
         <div className="split-grid split-grid--55-45">

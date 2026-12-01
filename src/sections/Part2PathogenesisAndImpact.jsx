@@ -8,32 +8,32 @@ const PATHOGENESIS_STAGES = [
     num: 'STAGE 01',
     title: 'Inhalation',
     bullets: [
-      'Airborne droplet nuclei carrying M. tuberculosis are inhaled into the lower respiratory tract.',
-      'Particles sized 1–5 µm evade upper-airway filtration and deposit in distal alveoli.',
+      'Tiny 1–5 µm airborne droplets carrying TB bacteria are breathed in.',
+      'They pass upper-airway defenses and settle in the alveoli.',
     ],
   },
   {
     num: 'STAGE 02',
     title: 'Alveolar Macrophage',
     bullets: [
-      'Resident alveolar macrophages phagocytose the inhaled bacilli.',
-      'M. tuberculosis blocks phagosome–lysosome fusion and acidification, surviving and replicating intracellularly.',
+      'Alveolar macrophages engulf the bacteria.',
+      'M. tuberculosis stops the cell from digesting it and multiplies inside.',
     ],
   },
   {
     num: 'STAGE 03',
     title: 'Granuloma Formation',
     bullets: [
-      'Cell-mediated immunity activates CD4+ T lymphocytes (IFN-γ, TNF-α) and epithelioid macrophages.',
-      'Bacilli are walled off inside granulomas with central caseous necrosis—forming the Ghon focus and Ghon complex.',
+      'T-cells activate macrophages to wall off the bacteria into a granuloma.',
+      'The center develops cheese-like (caseous) necrosis, forming a Ghon focus.',
     ],
   },
   {
     num: 'STAGE 04',
     title: 'Active Disease / Reactivation',
     bullets: [
-      'If immune containment weakens, the caseous center liquefies and bacilli multiply rapidly.',
-      'Tissue necrosis erodes into bronchi, creating cavities and enabling endobronchial or hematogenous spread.',
+      'If immunity weakens, the granuloma breaks down and bacteria multiply.',
+      'Tissue destruction forms lung cavities and spreads infection.',
     ],
   },
 ];
@@ -48,10 +48,10 @@ export function PathogenesisSection() {
       <div className="pres-inner">
         <SectionHeader
           number="05"
-          eyebrow="Immunopathogenesis"
+          eyebrow="Pathogenesis"
           title="Pathogenesis of Tuberculosis"
           titleId="pathogenesis-title"
-          lead="The outcome of tuberculosis depends on a dynamic contest between mycobacterial virulence factors and host cell-mediated immunity across four progressive stages."
+          lead="How TB bacteria enter the lungs, hide inside immune cells, and form granulomas."
         />
 
         <div className="pathogenesis-pin-wrap">
@@ -96,7 +96,7 @@ export function LatentVsActiveSection() {
           eyebrow="Clinical Spectrum"
           title="Latent TB vs. Active TB"
           titleId="latent-active-title"
-          lead="Most immunocompetent individuals contain the initial infection inside stable granulomas. Distinguishing latent infection from active disease guides both clinical care and infection control."
+          lead="Most healthy people keep TB bacteria trapped inside granulomas. Knowing latent from active TB guides treatment and prevents spread."
         />
 
         <div className="comparison-table" data-depth-card>
@@ -108,19 +108,19 @@ export function LatentVsActiveSection() {
             <ul className="comparison-list">
               <li>
                 <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
-                <span>Bacilli remain viable yet metabolically dormant and controlled by host immunity.</span>
+                <span>Bacteria stay alive but dormant, controlled by the immune system.</span>
               </li>
               <li>
                 <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
-                <span>No clinical symptoms of active pulmonary or systemic illness.</span>
+                <span>No symptoms of illness.</span>
               </li>
               <li>
                 <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
-                <span><strong>Not contagious</strong>—cannot transmit bacteria to other people.</span>
+                <span><strong>Not contagious</strong>—cannot spread to others.</span>
               </li>
               <li>
                 <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
-                <span>Carries a lifetime risk of reactivation into active disease, especially if immunity declines.</span>
+                <span>Can reactivate into active TB later if immunity drops.</span>
               </li>
             </ul>
           </div>
@@ -133,19 +133,19 @@ export function LatentVsActiveSection() {
             <ul className="comparison-list">
               <li>
                 <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
-                <span>Active bacterial multiplication accompanied by caseous necrosis and parenchymal damage.</span>
+                <span>Bacteria actively multiply and damage lung tissue.</span>
               </li>
               <li>
                 <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
-                <span>Produces pulmonary and/or constitutional clinical symptoms.</span>
+                <span>Causes noticeable lung and whole-body symptoms.</span>
               </li>
               <li>
                 <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
-                <span><strong>Pulmonary TB may be contagious</strong> via airborne droplet nuclei.</span>
+                <span><strong>Lung TB may be contagious</strong> through coughing or sneezing.</span>
               </li>
               <li>
                 <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
-                <span>Requires prompt diagnostic confirmation and multi-drug medical treatment.</span>
+                <span>Requires prompt testing and full antibiotic treatment.</span>
               </li>
             </ul>
           </div>
@@ -164,28 +164,28 @@ export function PhysiologyImpactSection() {
   const effects = [
     {
       num: '01 · LUNG COMPLIANCE',
-      title: 'Reduced Compliance & Increased Work of Breathing',
-      desc: 'Chronic granulomatous inflammation, exudate, and progressive parenchymal fibrosis stiffen lung tissue. Lower compliance requires greater inspiratory muscular effort to expand the lungs.',
+      title: 'Stiffer Lungs & Harder Breathing',
+      desc: 'Inflammation and scarring (fibrosis) make lung tissue less elastic, so breathing muscles must work harder to expand the chest.',
     },
     {
       num: '02 · GAS EXCHANGE',
-      title: 'Impaired Alveolar-Capillary Diffusion',
-      desc: 'Destruction of alveolar walls, interstitial thickening, and intra-alveolar debris disrupt the ultra-thin alveolar-capillary membrane, reducing surface area and slowing O₂ diffusion.',
+      title: 'Slower Oxygen Diffusion',
+      desc: 'Damaged alveoli and thickened walls reduce surface area and slow oxygen movement into the blood.',
     },
     {
       num: '03 · VENTILATION / PERFUSION',
       title: 'Ventilation–Perfusion (V/Q) Mismatch',
-      desc: 'Consolidated lobes, obstructed bronchioles, and cavitary zones receive irregular airflow relative to capillary blood flow, creating physiological shunt and dead-space regions.',
+      desc: 'Blocked or damaged lung areas get uneven air compared to blood flow, wasting part of each breath.',
     },
     {
       num: '04 · HYPOXEMIA',
-      title: 'Arterial Oxygen Desaturation',
-      desc: 'Combined diffusion limitation and V/Q mismatch prevent full oxygenation of pulmonary capillary blood, leading to progressive hypoxemia in extensive disease.',
+      title: 'Lower Blood Oxygen',
+      desc: 'Poor diffusion and V/Q mismatch drop arterial oxygen levels in severe disease.',
     },
     {
       num: '05 · RESPIRATORY COMPENSATION',
-      title: 'Chemoreceptor Drive & Tachypnea',
-      desc: 'Hypoxemia and mechanoreceptor signals from stiff lungs stimulate central respiratory drive, increasing respiratory rate (tachypnea) and minute ventilation to maintain oxygen delivery.',
+      title: 'Faster Breathing (Tachypnea)',
+      desc: 'Low oxygen signals the brain’s respiratory center to speed up breathing to maintain oxygen supply.',
       wide: true,
     },
   ];
@@ -202,7 +202,7 @@ export function PhysiologyImpactSection() {
           eyebrow="Pathophysiology"
           title="Effects on Respiratory Physiology"
           titleId="effects-title"
-          lead="Active pulmonary tuberculosis directly degrades the mechanical and diffusive properties of normal lungs described in Section 04."
+          lead="How active pulmonary TB disturbs the normal lung mechanics and gas exchange shown in Section 04."
         />
 
         <div className="physio-effects-grid" data-stagger-group>

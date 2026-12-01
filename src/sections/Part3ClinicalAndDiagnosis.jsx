@@ -89,7 +89,7 @@ export function ClinicalSection() {
           eyebrow="Clinical Presentation"
           title="Clinical Manifestations"
           titleId="clinical-title"
-          lead="Active tuberculosis typically develops insidiously over weeks to months, combining local respiratory symptoms with systemic cytokine-mediated manifestations."
+          lead="Active TB usually develops slowly over weeks, causing both lung symptoms and general body signs."
         />
 
         <div className="clinical-layout">
@@ -124,10 +124,8 @@ export function ClinicalSection() {
             </div>
 
             <div className="clinical-note">
-              <strong>Clinical Variability:</strong> Symptom presentation varies significantly
-              across individuals. Not every patient experiences all of these manifestations—older
-              adults, children, and immunocompromised hosts may present atypically or with
-              predominantly extrapulmonary findings.
+              <strong>Note:</strong> Symptoms vary from person to person—not every patient has all
+              of these signs.
             </div>
           </div>
         </div>
@@ -139,34 +137,34 @@ export function ClinicalSection() {
 export function DiagnosisSection() {
   const modalities = [
     {
-      num: '01 · IMMUNOLOGIC SKIN TEST',
-      title: 'Tuberculin Skin Test (Mantoux)',
-      desc: 'Intradermal injection of purified protein derivative (PPD) elicits a delayed-type hypersensitivity reaction. Measured at 48–72 hours by induration diameter (mm), interpreted according to individual clinical and exposure risk factors.',
+      num: '01 · SKIN TEST',
+      title: 'Mantoux Skin Test (TST)',
+      desc: 'A small PPD injection under the skin; a raised bump measured at 48–72 hours shows immune exposure to TB.',
     },
     {
-      num: '02 · IMMUNOLOGIC BLOOD ASSAY',
+      num: '02 · BLOOD TEST',
       title: 'IGRA Blood Test',
-      desc: 'Interferon-gamma release assay quantifies IFN-γ secreted by sensitized T lymphocytes in response to M. tuberculosis–specific antigens, offering improved specificity in BCG-vaccinated individuals.',
+      desc: 'Measures T-cell immune response to TB proteins in blood, with fewer false positives after BCG vaccination.',
     },
     {
-      num: '03 · THORACIC IMAGING',
-      title: 'Chest Radiography (Chest X-Ray)',
-      desc: 'Identifies characteristic upper-lobe infiltrates, thick-walled cavitary lesions, hilar or mediastinal lymphadenopathy, and diffuse miliary patterns—guiding further microbiologic evaluation.',
+      num: '03 · IMAGING',
+      title: 'Chest X-Ray',
+      desc: 'Shows upper-lung patches, cavities, or swollen chest lymph nodes typical of lung TB.',
     },
     {
       num: '04 · MICROSCOPY',
-      title: 'Sputum Microscopy (AFB)',
-      desc: 'Ziehl-Neelsen staining uses carbol fuchsin and acid-alcohol decolorization so M. tuberculosis appears as slender red-magenta acid-fast rods against a blue background.',
+      title: 'Sputum Stain (Ziehl-Neelsen)',
+      desc: 'Special acid-fast staining highlights TB bacteria as thin red rods against a blue background.',
     },
     {
-      num: '05 · MOLECULAR ASSAY',
+      num: '05 · MOLECULAR TEST',
       title: 'GeneXpert MTB/RIF',
-      desc: 'Rapid nucleic acid amplification test detecting M. tuberculosis complex DNA alongside mutations in the rpoB gene that predict rifampicin resistance within hours.',
+      desc: 'Rapid PCR test that detects TB DNA and rifampicin drug resistance within hours.',
     },
     {
-      num: '06 · GOLD STANDARD',
-      title: 'Mycobacterial Culture & DST',
-      desc: 'Solid or liquid culture remains the definitive confirmation standard due to high sensitivity and enables full phenotypic drug susceptibility testing (DST) to guide therapy.',
+      num: '06 · CONFIRMATION',
+      title: 'Bacterial Culture & Drug Testing',
+      desc: 'Growing TB bacteria in the lab confirms diagnosis and checks which antibiotics work best.',
     },
   ];
 
@@ -182,7 +180,7 @@ export function DiagnosisSection() {
           eyebrow="Diagnostic Workup"
           title="Diagnosis of Tuberculosis"
           titleId="diagnosis-title"
-          lead="Accurate diagnosis integrates immune-response screening (for infection) with radiographic, microscopic, molecular, and culture-based confirmation (for active disease)."
+          lead="Doctors combine immune tests, chest X-rays, sputum staining, PCR, and lab culture to confirm TB."
         />
 
         <div className="diagnosis-grid" data-stagger-group>

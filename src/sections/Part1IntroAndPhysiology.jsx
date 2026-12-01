@@ -74,7 +74,7 @@ export function UnderstandingSection() {
           eyebrow="Etiology & Transmission"
           title="Understanding Tuberculosis"
           titleId="understanding-title"
-          lead="Before examining tissue pathology, we must understand the unique biology of Mycobacterium tuberculosis and why the lungs serve as its primary portal and niche."
+          lead="A look at the bacterium behind TB and why the lungs are its main target."
         />
 
         <div className="split-grid split-grid--55-45">
@@ -82,32 +82,28 @@ export function UnderstandingSection() {
             <li data-stagger-item>
               <div className="editorial-list-term">Causative Organism</div>
               <p className="editorial-list-desc">
-                <strong>Mycobacterium tuberculosis</strong> is a slow-growing, obligate aerobic,
-                non-motile, rod-shaped bacillus (2–4 µm long).
+                <strong>Mycobacterium tuberculosis</strong> is a slow-growing, rod-shaped bacterium
+                that needs oxygen to survive (strict aerobe).
               </p>
             </li>
             <li data-stagger-item>
-              <div className="editorial-list-term">Distinctive Cell Wall</div>
+              <div className="editorial-list-term">Waxy Cell Wall</div>
               <p className="editorial-list-desc">
-                Rich in waxy <strong>mycolic acids</strong>, rendering it impermeable to standard
-                Gram dyes, resistant to drying and disinfectants, and visibly{' '}
-                <strong>acid-fast</strong> under specialized staining.
+                Its thick <strong>mycolic acid</strong> coat protects it from drying out and makes
+                it <strong>acid-fast</strong> under special lab stains.
               </p>
             </li>
             <li data-stagger-item>
               <div className="editorial-list-term">Why the Lungs?</div>
               <p className="editorial-list-desc">
-                As a strict aerobe, <em>M. tuberculosis</em> thrives in high alveolar oxygen
-                tension—especially in the well-ventilated, relatively under-perfused lung apices—and
-                enters directly via inhaled air.
+                The upper lungs are rich in oxygen and receive bacteria directly through inhaled air.
               </p>
             </li>
             <li data-stagger-item>
               <div className="editorial-list-term">Infection vs. Active Disease</div>
               <p className="editorial-list-desc">
-                Harboring viable bacilli contained by host immunity (<strong>TB infection</strong>)
-                is distinct from uncontrolled bacterial replication producing tissue destruction and
-                symptoms (<strong>active TB disease</strong>).
+                <strong>TB infection</strong> means the immune system keeps the bacteria in check;{' '}
+                <strong>active TB</strong> means they multiply and damage lung tissue.
               </p>
             </li>
           </ul>
@@ -116,31 +112,27 @@ export function UnderstandingSection() {
         </div>
 
         <div className="transmission-strip">
-          <h3 className="editorial-h3">Airborne Droplet Nuclei Transmission</h3>
+          <h3 className="editorial-h3">Airborne Spread</h3>
           <p className="editorial-p">
-            Tuberculosis spreads almost exclusively through the air—not via casual surface
-            contact, shared utensils, or shaking hands.
+            TB spreads through the air—not by touching surfaces, sharing utensils, or shaking hands.
           </p>
           <div className="transmission-steps" data-stagger-group>
             <div className="step-rule-card" data-stagger-item>
-              <div className="step-rule-num">STEP 01 · AEROSOLIZATION</div>
+              <div className="step-rule-num">01 · COUGH OR SNEEZE</div>
               <p className="editorial-list-desc">
-                Coughing, sneezing, speaking, or singing by an individual with active pulmonary or
-                laryngeal TB expels microscopic respiratory droplets.
+                Someone with active lung TB releases tiny droplets when coughing, sneezing, or speaking.
               </p>
             </div>
             <div className="step-rule-card" data-stagger-item>
-              <div className="step-rule-num">STEP 02 · DROPLET NUCLEI</div>
+              <div className="step-rule-num">02 · AIRBORNE DROPLETS</div>
               <p className="editorial-list-desc">
-                Larger droplets evaporate rapidly into tiny <strong>1–5 µm droplet nuclei</strong>{' '}
-                that remain suspended in poorly ventilated indoor air for hours.
+                Microscopic <strong>1–5 µm droplet nuclei</strong> stay floating in poorly ventilated air.
               </p>
             </div>
             <div className="step-rule-card" data-stagger-item>
-              <div className="step-rule-num">STEP 03 · ALVEOLAR DEPOSITION</div>
+              <div className="step-rule-num">03 · INHALATION</div>
               <p className="editorial-list-desc">
-                When inhaled by a close contact, these small particles bypass upper-airway
-                mucociliary clearance and deposit directly in terminal alveoli.
+                Inhaled particles travel past airway mucus and settle deep in the alveoli.
               </p>
             </div>
           </div>
@@ -163,47 +155,44 @@ export function NormalPhysiologySection() {
           eyebrow="Normal Physiology"
           title="Normal Respiratory Physiology"
           titleId="physiology-title"
-          lead="Understanding normal ventilation, alveolar-capillary gas diffusion, and innate macrophage defense establishes the baseline needed to appreciate how TB disrupts breathing."
+          lead="How healthy lungs move air, exchange oxygen and carbon dioxide, and defend against inhaled germs."
         />
 
         <div className="split-grid split-grid--45-55">
           <ul className="editorial-list" data-stagger-group>
             <li data-stagger-item>
-              <div className="editorial-list-term">Conducting &amp; Respiratory Anatomy</div>
+              <div className="editorial-list-term">Airway Path</div>
               <p className="editorial-list-desc">
-                Air travels through the trachea, primary bronchi, and branching bronchioles into
-                millions of terminal respiratory bronchioles and alveolar sacs.
+                Air passes through the trachea, bronchi, and bronchioles into millions of tiny air
+                sacs called <strong>alveoli</strong>.
               </p>
             </li>
             <li data-stagger-item>
-              <div className="editorial-list-term">Pulmonary Ventilation</div>
+              <div className="editorial-list-term">Breathing (Ventilation)</div>
               <p className="editorial-list-desc">
-                Diaphragmatic and intercostal contraction lowers intrathoracic pressure, drawing
-                oxygen-rich ambient air into compliant alveoli while exhaling CO₂-rich gas.
+                The diaphragm contracts to lower chest pressure, pulling fresh O₂-rich air in and
+                pushing CO₂ out.
               </p>
             </li>
             <li data-stagger-item>
               <div className="editorial-list-term">Alveolar-Capillary Membrane</div>
               <p className="editorial-list-desc">
-                Thin Type I pneumocytes, fused basement membranes, and capillary endothelium form a
-                ~0.5 µm barrier engineered for rapid passive gas diffusion, kept open by Type II
-                pneumocyte surfactant.
+                A super-thin (~0.5 µm) wall separates air from blood, while surfactant keeps alveoli
+                open.
               </p>
             </li>
             <li data-stagger-item>
-              <div className="editorial-list-term">O₂ Diffusion &amp; CO₂ Elimination</div>
+              <div className="editorial-list-term">Gas Exchange</div>
               <p className="editorial-list-desc">
-                Driven by partial pressure gradients, oxygen diffuses from alveoli into
-                hemoglobin within pulmonary capillaries while carbon dioxide diffuses out into the
-                alveolar space for exhalation.
+                By simple diffusion, <strong>O₂</strong> enters blood hemoglobin and{' '}
+                <strong>CO₂</strong> leaves into the alveoli to be exhaled.
               </p>
             </li>
             <li data-stagger-item>
-              <div className="editorial-list-term">Alveolar Macrophage Defense</div>
+              <div className="editorial-list-term">Alveolar Macrophages</div>
               <p className="editorial-list-desc">
-                Resident alveolar macrophages patrol the sterile alveolar surface, engulfing
-                inhaled particulates and microbes to preserve both sterility and delicate gas
-                exchange.
+                Resident immune cells patrol the alveoli, engulfing and clearing inhaled dust and
+                bacteria.
               </p>
             </li>
           </ul>
