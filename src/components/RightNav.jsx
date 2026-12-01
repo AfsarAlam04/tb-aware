@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ChevronUp, ChevronDown, List } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ChevronUp, ChevronDown, List, X } from 'lucide-react';
 import { PRESENTATION_SECTIONS } from '../data/presentationData';
 
 export function RightNav({ activeId, progress, onNavigate }) {
@@ -11,9 +11,32 @@ export function RightNav({ activeId, progress, onNavigate }) {
   const activeSection = PRESENTATION_SECTIONS[currentIndex];
   const isOnDark = Boolean(activeSection?.dark);
 
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawerOpen]);
+
   const handleSelect = (id) => {
     setDrawerOpen(false);
     onNavigate(id);
+  };
+
+  const handlePrev = () => {
+    if (currentIndex > 0) {
+      setDrawerOpen(false);
+      onNavigate(PRESENTATION_SECTIONS[currentIndex - 1].id);
+    }
+  };
+
+  const handleNext = () => {
+    if (currentIndex < PRESENTATION_SECTIONS.length - 1) {
+      setDrawerOpen(false);
+      onNavigate(PRESENTATION_SECTIONS[currentIndex + 1].id);
+    }
   };
 
   return (
@@ -51,6 +74,15 @@ export function RightNav({ activeId, progress, onNavigate }) {
         </div>
       </nav>
 
+      {/* Mobile Drawer Backdrop */}
+      {drawerOpen && (
+        <div
+          className="mobile-drawer-backdrop"
+          onClick={() => setDrawerOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Mobile Compact Bottom Presentation Bar */}
       {drawerOpen && (
         <div className="mobile-drawer" role="dialog" aria-label="Jump to presentation section">
@@ -63,7 +95,7 @@ export function RightNav({ activeId, progress, onNavigate }) {
                 className={`mobile-drawer-item ${isActive ? 'is-active' : ''}`}
                 onClick={() => handleSelect(sec.id)}
               >
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>
                   {sec.num}
                 </span>
                 <span>{sec.label}</span>
@@ -79,9 +111,9 @@ export function RightNav({ activeId, progress, onNavigate }) {
           className="mobile-nav-btn"
           aria-label="Previous section"
           disabled={currentIndex <= 0}
-          onClick={() => onNavigate(PRESENTATION_SECTIONS[currentIndex - 1].id)}
+          onClick={handlePrev}
         >
-          <ChevronUp size={16} />
+          <ChevronUp size={22} strokeWidth={2.2} />
         </button>
 
         <button
@@ -90,8 +122,8 @@ export function RightNav({ activeId, progress, onNavigate }) {
           onClick={() => setDrawerOpen((prev) => !prev)}
           aria-expanded={drawerOpen}
         >
-          <List size={14} />
-          <span>
+          {drawerOpen ? <X size={16} /> : <List size={16} />}
+          <span className="mobile-nav-select-text">
             {activeSection?.num} / {PRESENTATION_SECTIONS.length} · {activeSection?.label}
           </span>
         </button>
@@ -101,9 +133,9 @@ export function RightNav({ activeId, progress, onNavigate }) {
           className="mobile-nav-btn"
           aria-label="Next section"
           disabled={currentIndex >= PRESENTATION_SECTIONS.length - 1}
-          onClick={() => onNavigate(PRESENTATION_SECTIONS[currentIndex + 1].id)}
+          onClick={handleNext}
         >
-          <ChevronDown size={16} />
+          <ChevronDown size={22} strokeWidth={2.2} />
         </button>
       </nav>
     </>

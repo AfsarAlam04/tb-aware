@@ -1,6 +1,5 @@
 import React from 'react';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
-import { Reveal } from '../components/Reveal';
 import { SectionHeader } from '../components/SectionHeader';
 import { MedicalFigure } from '../components/MedicalFigure';
 
@@ -39,25 +38,30 @@ const PATHOGENESIS_STAGES = [
   },
 ];
 
-export function PathogenesisSection({ showPlaceholders }) {
+export function PathogenesisSection() {
   return (
     <section
       id="pathogenesis"
-      className="pres-section pres-section--alt"
+      className="pres-section"
       aria-labelledby="pathogenesis-title"
     >
       <div className="pres-inner">
         <SectionHeader
-          number="04"
+          number="05"
           eyebrow="Immunopathogenesis"
-          title={<span id="pathogenesis-title">Pathogenesis of Tuberculosis</span>}
+          title="Pathogenesis of Tuberculosis"
+          titleId="pathogenesis-title"
           lead="The outcome of tuberculosis depends on a dynamic contest between mycobacterial virulence factors and host cell-mediated immunity across four progressive stages."
         />
 
-        <div className="stages-journey">
-          {PATHOGENESIS_STAGES.map((stage, idx) => (
-            <Reveal key={stage.num} delay={idx * 0.07}>
-              <article className="stage-node">
+        <div className="pathogenesis-pin-wrap">
+          <div className="pathogenesis-pin-progress" aria-hidden="true">
+            <div className="pathogenesis-pin-bar" />
+          </div>
+
+          <div className="stages-journey" data-stagger-group>
+            {PATHOGENESIS_STAGES.map((stage) => (
+              <article key={stage.num} className="stage-node" data-stagger-item>
                 <span className="stage-badge">{stage.num}</span>
                 <h3 className="stage-title">{stage.title}</h3>
                 <ul className="stage-list">
@@ -66,99 +70,90 @@ export function PathogenesisSection({ showPlaceholders }) {
                   ))}
                 </ul>
               </article>
-            </Reveal>
-          ))}
+            ))}
+          </div>
         </div>
 
         <div className="pathogenesis-figures">
-          <Reveal delay={0.1}>
-            <MedicalFigure id="TB_PATHOGENESIS" showPlaceholders={showPlaceholders} />
-          </Reveal>
-          <Reveal delay={0.16}>
-            <MedicalFigure id="GRANULOMA_HISTOLOGY" showPlaceholders={showPlaceholders} />
-          </Reveal>
+          <MedicalFigure id="TB_PATHOGENESIS" reveal="wipe" scrubParallax />
+          <MedicalFigure id="GRANULOMA_HISTOLOGY" reveal="iris" />
         </div>
       </div>
     </section>
   );
 }
 
-export function LatentVsActiveSection({ showPlaceholders }) {
+export function LatentVsActiveSection() {
   return (
     <section
       id="latent-active"
-      className="pres-section"
+      className="pres-section pres-section--alt"
       aria-labelledby="latent-active-title"
     >
       <div className="pres-inner">
         <SectionHeader
-          number="05"
+          number="06"
           eyebrow="Clinical Spectrum"
-          title={<span id="latent-active-title">Latent TB vs. Active TB</span>}
+          title="Latent TB vs. Active TB"
+          titleId="latent-active-title"
           lead="Most immunocompetent individuals contain the initial infection inside stable granulomas. Distinguishing latent infection from active disease guides both clinical care and infection control."
         />
 
-        <Reveal>
-          <div className="comparison-table">
-            <div className="comparison-col comparison-col--latent">
-              <span className="mono-tag mono-tag--blue">CONTAINED INFECTION</span>
-              <h3 className="editorial-h3" style={{ marginTop: '0.85rem' }}>
-                Latent TB Infection (LTBI)
-              </h3>
-              <ul className="comparison-list">
-                <li>
-                  <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
-                  <span>Bacilli remain viable yet metabolically dormant and controlled by host immunity.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
-                  <span>No clinical symptoms of active pulmonary or systemic illness.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
-                  <span><strong>Not contagious</strong>—cannot transmit bacteria to other people.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
-                  <span>Carries a lifetime risk of reactivation into active disease, especially if immunity declines.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="comparison-col comparison-col--active">
-              <span className="mono-tag mono-tag--crimson">PROGRESSIVE DISEASE</span>
-              <h3 className="editorial-h3" style={{ marginTop: '0.85rem' }}>
-                Active TB Disease
-              </h3>
-              <ul className="comparison-list">
-                <li>
-                  <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
-                  <span>Active bacterial multiplication accompanied by caseous necrosis and parenchymal damage.</span>
-                </li>
-                <li>
-                  <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
-                  <span>Produces pulmonary and/or constitutional clinical symptoms.</span>
-                </li>
-                <li>
-                  <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
-                  <span><strong>Pulmonary TB may be contagious</strong> via airborne droplet nuclei.</span>
-                </li>
-                <li>
-                  <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
-                  <span>Requires prompt diagnostic confirmation and multi-drug medical treatment.</span>
-                </li>
-              </ul>
-            </div>
+        <div className="comparison-table" data-depth-card>
+          <div className="comparison-col comparison-col--latent">
+            <span className="mono-tag mono-tag--blue">CONTAINED INFECTION</span>
+            <h3 className="editorial-h3" style={{ marginTop: '0.85rem' }}>
+              Latent TB Infection (LTBI)
+            </h3>
+            <ul className="comparison-list">
+              <li>
+                <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span>Bacilli remain viable yet metabolically dormant and controlled by host immunity.</span>
+              </li>
+              <li>
+                <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span>No clinical symptoms of active pulmonary or systemic illness.</span>
+              </li>
+              <li>
+                <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span><strong>Not contagious</strong>—cannot transmit bacteria to other people.</span>
+              </li>
+              <li>
+                <CheckCircle2 size={18} color="#2f5470" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span>Carries a lifetime risk of reactivation into active disease, especially if immunity declines.</span>
+              </li>
+            </ul>
           </div>
-        </Reveal>
+
+          <div className="comparison-col comparison-col--active">
+            <span className="mono-tag mono-tag--crimson">PROGRESSIVE DISEASE</span>
+            <h3 className="editorial-h3" style={{ marginTop: '0.85rem' }}>
+              Active TB Disease
+            </h3>
+            <ul className="comparison-list">
+              <li>
+                <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span>Active bacterial multiplication accompanied by caseous necrosis and parenchymal damage.</span>
+              </li>
+              <li>
+                <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span>Produces pulmonary and/or constitutional clinical symptoms.</span>
+              </li>
+              <li>
+                <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span><strong>Pulmonary TB may be contagious</strong> via airborne droplet nuclei.</span>
+              </li>
+              <li>
+                <AlertCircle size={18} color="#8b1e2d" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span>Requires prompt diagnostic confirmation and multi-drug medical treatment.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
 
         <div className="comparison-figures">
-          <Reveal delay={0.08}>
-            <MedicalFigure id="LATENT_VS_ACTIVE_TB" showPlaceholders={showPlaceholders} />
-          </Reveal>
-          <Reveal delay={0.14}>
-            <MedicalFigure id="NORMAL_VS_TB_LUNGS" showPlaceholders={showPlaceholders} />
-          </Reveal>
+          <MedicalFigure id="LATENT_VS_ACTIVE_TB" reveal="curtain" />
+          <MedicalFigure id="NORMAL_VS_TB_LUNGS" reveal="wipe" scrubParallax />
         </div>
       </div>
     </section>
@@ -198,70 +193,69 @@ export function PhysiologyImpactSection() {
   return (
     <section
       id="effects"
-      className="pres-section pres-section--alt"
+      className="pres-section"
       aria-labelledby="effects-title"
     >
       <div className="pres-inner">
         <SectionHeader
-          number="06"
+          number="07"
           eyebrow="Pathophysiology"
-          title={<span id="effects-title">Effects on Respiratory Physiology</span>}
-          lead="Active pulmonary tuberculosis directly degrades the mechanical and diffusive properties of normal lungs described in Section 03."
+          title="Effects on Respiratory Physiology"
+          titleId="effects-title"
+          lead="Active pulmonary tuberculosis directly degrades the mechanical and diffusive properties of normal lungs described in Section 04."
         />
 
-        <div className="physio-effects-grid">
-          {effects.map((item, idx) => (
-            <Reveal
+        <div className="physio-effects-grid" data-stagger-group>
+          {effects.map((item) => (
+            <div
               key={item.num}
-              delay={idx * 0.05}
+              data-stagger-item
               className={item.wide ? 'physio-effect-item physio-effect-item--wide' : 'physio-effect-item'}
             >
               <div className="editorial-list-term">{item.num}</div>
               <h3 className="editorial-h3">{item.title}</h3>
               <p className="editorial-p">{item.desc}</p>
-            </Reveal>
+            </div>
           ))}
         </div>
 
-        <Reveal delay={0.14}>
-          <div className="physio-compare-strip">
-            <div>
-              <span className="mono-tag mono-tag--blue">NORMAL LUNGS</span>
-              <ul className="editorial-list" style={{ marginTop: '0.9rem' }}>
-                <li>
-                  <div className="editorial-list-term">Mechanics</div>
-                  <p className="editorial-list-desc">Elastic, high compliance; effortless tidal inspiration.</p>
-                </li>
-                <li>
-                  <div className="editorial-list-term">Diffusion &amp; V/Q</div>
-                  <p className="editorial-list-desc">Intact ~0.5 µm membrane; matched alveolar ventilation and perfusion.</p>
-                </li>
-                <li>
-                  <div className="editorial-list-term">Blood Gases</div>
-                  <p className="editorial-list-desc">Normal arterial oxygenation without compensatory tachypnea.</p>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <span className="mono-tag mono-tag--crimson">TB-AFFECTED LUNGS</span>
-              <ul className="editorial-list" style={{ marginTop: '0.9rem' }}>
-                <li>
-                  <div className="editorial-list-term">Mechanics</div>
-                  <p className="editorial-list-desc">Fibrotic, stiffened parenchyma; reduced compliance and elevated work of breathing.</p>
-                </li>
-                <li>
-                  <div className="editorial-list-term">Diffusion &amp; V/Q</div>
-                  <p className="editorial-list-desc">Alveolar destruction, cavitation, and regional V/Q mismatch.</p>
-                </li>
-                <li>
-                  <div className="editorial-list-term">Blood Gases</div>
-                  <p className="editorial-list-desc">Risk of hypoxemia accompanied by compensatory tachypnea.</p>
-                </li>
-              </ul>
-            </div>
+        <div className="physio-compare-strip" data-depth-card>
+          <div>
+            <span className="mono-tag mono-tag--blue">NORMAL LUNGS</span>
+            <ul className="editorial-list" style={{ marginTop: '0.9rem' }}>
+              <li>
+                <div className="editorial-list-term">Mechanics</div>
+                <p className="editorial-list-desc">Elastic, high compliance; effortless tidal inspiration.</p>
+              </li>
+              <li>
+                <div className="editorial-list-term">Diffusion &amp; V/Q</div>
+                <p className="editorial-list-desc">Intact ~0.5 µm membrane; matched alveolar ventilation and perfusion.</p>
+              </li>
+              <li>
+                <div className="editorial-list-term">Blood Gases</div>
+                <p className="editorial-list-desc">Normal arterial oxygenation without compensatory tachypnea.</p>
+              </li>
+            </ul>
           </div>
-        </Reveal>
+
+          <div>
+            <span className="mono-tag mono-tag--crimson">TB-AFFECTED LUNGS</span>
+            <ul className="editorial-list" style={{ marginTop: '0.9rem' }}>
+              <li>
+                <div className="editorial-list-term">Mechanics</div>
+                <p className="editorial-list-desc">Fibrotic, stiffened parenchyma; reduced compliance and elevated work of breathing.</p>
+              </li>
+              <li>
+                <div className="editorial-list-term">Diffusion &amp; V/Q</div>
+                <p className="editorial-list-desc">Alveolar destruction, cavitation, and regional V/Q mismatch.</p>
+              </li>
+              <li>
+                <div className="editorial-list-term">Blood Gases</div>
+                <p className="editorial-list-desc">Risk of hypoxemia accompanied by compensatory tachypnea.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

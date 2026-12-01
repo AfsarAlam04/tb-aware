@@ -1,20 +1,20 @@
 import React from 'react';
-import { Reveal } from './Reveal';
+import { SplitHeadline } from './SplitHeadline';
 
-export function SectionHeader({ number, eyebrow, title, lead }) {
+export function SectionHeader({ number, eyebrow, title, titleId, lead }) {
   return (
-    <Reveal>
-      <header className="section-header-grid">
-        <div>
-          <div className="section-eyebrow">
-            <span>{number}</span>
-            <span className="section-eyebrow-rule" aria-hidden="true" />
-            <span>{eyebrow}</span>
-          </div>
-          <h2 className="section-title">{title}</h2>
+    <header className="section-header-grid">
+      <div>
+        <div className="section-eyebrow">
+          <span>{number}</span>
+          <span className="section-eyebrow-rule" aria-hidden="true" />
+          <span>{eyebrow}</span>
         </div>
-        {lead && <p className="section-lead">{lead}</p>}
-      </header>
-    </Reveal>
+        <h2 id={titleId} className="section-title">
+          {typeof title === 'string' ? <SplitHeadline text={title} /> : title}
+        </h2>
+      </div>
+      {lead && <p className="section-lead">{lead}</p>}
+    </header>
   );
 }

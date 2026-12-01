@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Reveal } from '../components/Reveal';
 import { SectionHeader } from '../components/SectionHeader';
 import { MedicalFigure } from '../components/MedicalFigure';
 import { CLINICAL_SYMPTOMS } from '../data/presentationData';
@@ -14,55 +13,56 @@ function ClinicalBodyMap({ activeRegion, onSelectRegion }) {
   ];
 
   return (
-    <div className="med-figure">
-      <div className="med-figure-frame" style={{ aspectRatio: '4 / 5', padding: '1rem' }}>
-        <svg viewBox="0 0 260 360" width="100%" height="100%" role="img" aria-label="Anatomical symptom map">
-          {/* Silhouette */}
-          <circle cx="130" cy="54" r="28" fill="#ebe3d5" stroke="#4a453f" strokeWidth="1.6" />
-          <path
-            d="M84 102 C68 112, 56 142, 54 220 L74 224 L82 152 L82 328 L120 328 L124 242 L136 242 L140 328 L178 328 L178 152 L186 224 L206 220 C204 142, 192 112, 176 102 Z"
-            fill="#ebe3d5"
-            stroke="#4a453f"
-            strokeWidth="1.6"
-          />
-          {/* Lungs Outline */}
-          <path d="M124 126 C100 130, 86 154, 86 198 C86 218, 102 226, 122 218 Z" fill="rgba(139,30,45,0.14)" stroke="#8b1e2d" strokeWidth="1.4" />
-          <path d="M136 126 C160 130, 174 154, 174 198 C174 218, 158 226, 138 218 Z" fill="rgba(139,30,45,0.14)" stroke="#8b1e2d" strokeWidth="1.4" />
-          {/* Interactive Markers */}
-          {regions.map((reg) => {
-            const isActive = activeRegion === reg.id;
-            return (
-              <g
-                key={reg.id}
-                style={{ cursor: 'pointer' }}
-                onClick={() => onSelectRegion(reg.id)}
-              >
-                <circle
-                  cx={reg.cx}
-                  cy={reg.cy}
-                  r={isActive ? reg.r + 6 : reg.r + 3}
-                  fill="#8b1e2d"
-                  fillOpacity={isActive ? 0.25 : 0.1}
-                />
-                <circle
-                  cx={reg.cx}
-                  cy={reg.cy}
-                  r={reg.r - 3}
-                  fill={isActive ? '#8b1e2d' : '#faf7f2'}
-                  stroke="#8b1e2d"
-                  strokeWidth="2"
-                />
-              </g>
-            );
-          })}
-          <text x="130" y="350" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#4a453f">
-            SELECT A REGION OR SYMPTOM TO HIGHLIGHT
-          </text>
-        </svg>
+    <div className="med-figure" data-depth-card>
+      <div className="med-figure-frame" data-reveal="iris" style={{ aspectRatio: '4 / 5', padding: '1rem' }}>
+        <div className="med-figure-media-inner">
+          <svg viewBox="0 0 260 360" width="100%" height="100%" role="img" aria-label="Anatomical symptom map">
+            {/* Silhouette */}
+            <circle cx="130" cy="54" r="28" fill="#ebe3d5" stroke="#4a453f" strokeWidth="1.6" />
+            <path
+              d="M84 102 C68 112, 56 142, 54 220 L74 224 L82 152 L82 328 L120 328 L124 242 L136 242 L140 328 L178 328 L178 152 L186 224 L206 220 C204 142, 192 112, 176 102 Z"
+              fill="#ebe3d5"
+              stroke="#4a453f"
+              strokeWidth="1.6"
+            />
+            {/* Lungs Outline */}
+            <path d="M124 126 C100 130, 86 154, 86 198 C86 218, 102 226, 122 218 Z" fill="rgba(139,30,45,0.14)" stroke="#8b1e2d" strokeWidth="1.4" />
+            <path d="M136 126 C160 130, 174 154, 174 198 C174 218, 158 226, 138 218 Z" fill="rgba(139,30,45,0.14)" stroke="#8b1e2d" strokeWidth="1.4" />
+            {/* Interactive Markers */}
+            {regions.map((reg) => {
+              const isActive = activeRegion === reg.id;
+              return (
+                <g
+                  key={reg.id}
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => onSelectRegion(reg.id)}
+                >
+                  <circle
+                    cx={reg.cx}
+                    cy={reg.cy}
+                    r={isActive ? reg.r + 6 : reg.r + 3}
+                    fill="#8b1e2d"
+                    fillOpacity={isActive ? 0.25 : 0.1}
+                  />
+                  <circle
+                    cx={reg.cx}
+                    cy={reg.cy}
+                    r={reg.r - 3}
+                    fill={isActive ? '#8b1e2d' : '#faf7f2'}
+                    stroke="#8b1e2d"
+                    strokeWidth="2"
+                  />
+                </g>
+              );
+            })}
+            <text x="130" y="350" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#4a453f">
+              SELECT A REGION OR SYMPTOM TO HIGHLIGHT
+            </text>
+          </svg>
+        </div>
       </div>
       <div className="med-figure-caption">
         <span>Interactive anatomical distribution of pulmonary, systemic, and extrapulmonary TB signs.</span>
-        <span className="med-figure-code">CLINICAL MAP</span>
       </div>
     </div>
   );
@@ -80,65 +80,63 @@ export function ClinicalSection() {
   return (
     <section
       id="clinical"
-      className="pres-section"
+      className="pres-section pres-section--alt"
       aria-labelledby="clinical-title"
     >
       <div className="pres-inner">
         <SectionHeader
-          number="07"
+          number="08"
           eyebrow="Clinical Presentation"
-          title={<span id="clinical-title">Clinical Manifestations</span>}
+          title="Clinical Manifestations"
+          titleId="clinical-title"
           lead="Active tuberculosis typically develops insidiously over weeks to months, combining local respiratory symptoms with systemic cytokine-mediated manifestations."
         />
 
         <div className="clinical-layout">
-          <Reveal>
-            <ClinicalBodyMap
-              activeRegion={activeSymptom.region}
-              onSelectRegion={handleRegionSelect}
-            />
-          </Reveal>
+          <ClinicalBodyMap
+            activeRegion={activeSymptom.region}
+            onSelectRegion={handleRegionSelect}
+          />
 
-          <Reveal delay={0.1}>
-            <div className="symptom-group">
-              <div className="symptom-grid">
-                {CLINICAL_SYMPTOMS.map((symptom) => {
-                  const isSelected = symptom.id === selectedId;
-                  return (
-                    <button
-                      key={symptom.id}
-                      type="button"
-                      className={`symptom-item ${isSelected ? 'is-selected' : ''}`}
-                      onClick={() => setSelectedId(symptom.id)}
-                      aria-pressed={isSelected}
-                    >
-                      <div className="symptom-name">
-                        <span>{symptom.name}</span>
-                        <span className="mono-tag" style={{ fontSize: '0.62rem', padding: '0.12rem 0.38rem' }}>
-                          {symptom.category}
-                        </span>
-                      </div>
-                      <p className="symptom-desc">{symptom.desc}</p>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="clinical-note">
-                <strong>Clinical Variability:</strong> Symptom presentation varies significantly
-                across individuals. Not every patient experiences all of these manifestations—older
-                adults, children, and immunocompromised hosts may present atypically or with
-                predominantly extrapulmonary findings.
-              </div>
+          <div className="symptom-group">
+            <div className="symptom-grid" data-stagger-group>
+              {CLINICAL_SYMPTOMS.map((symptom) => {
+                const isSelected = symptom.id === selectedId;
+                return (
+                  <button
+                    key={symptom.id}
+                    type="button"
+                    data-stagger-item
+                    className={`symptom-item ${isSelected ? 'is-selected' : ''}`}
+                    onClick={() => setSelectedId(symptom.id)}
+                    aria-pressed={isSelected}
+                  >
+                    <div className="symptom-name">
+                      <span>{symptom.name}</span>
+                      <span className="mono-tag" style={{ fontSize: '0.62rem', padding: '0.12rem 0.38rem' }}>
+                        {symptom.category}
+                      </span>
+                    </div>
+                    <p className="symptom-desc">{symptom.desc}</p>
+                  </button>
+                );
+              })}
             </div>
-          </Reveal>
+
+            <div className="clinical-note">
+              <strong>Clinical Variability:</strong> Symptom presentation varies significantly
+              across individuals. Not every patient experiences all of these manifestations—older
+              adults, children, and immunocompromised hosts may present atypically or with
+              predominantly extrapulmonary findings.
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export function DiagnosisSection({ showPlaceholders }) {
+export function DiagnosisSection() {
   const modalities = [
     {
       num: '01 · IMMUNOLOGIC SKIN TEST',
@@ -175,48 +173,37 @@ export function DiagnosisSection({ showPlaceholders }) {
   return (
     <section
       id="diagnosis"
-      className="pres-section pres-section--alt"
+      className="pres-section"
       aria-labelledby="diagnosis-title"
     >
       <div className="pres-inner">
         <SectionHeader
-          number="08"
+          number="09"
           eyebrow="Diagnostic Workup"
-          title={<span id="diagnosis-title">Diagnosis of Tuberculosis</span>}
+          title="Diagnosis of Tuberculosis"
+          titleId="diagnosis-title"
           lead="Accurate diagnosis integrates immune-response screening (for infection) with radiographic, microscopic, molecular, and culture-based confirmation (for active disease)."
         />
 
-        <div className="diagnosis-grid">
-          {modalities.map((m, idx) => (
-            <Reveal key={m.num} delay={idx * 0.05}>
-              <article className="diag-item">
-                <div className="diag-item-num">{m.num}</div>
-                <h3 className="editorial-h3">{m.title}</h3>
-                <p className="editorial-p">{m.desc}</p>
-              </article>
-            </Reveal>
+        <div className="diagnosis-grid" data-stagger-group>
+          {modalities.map((m) => (
+            <article key={m.num} className="diag-item" data-stagger-item>
+              <div className="diag-item-num">{m.num}</div>
+              <h3 className="editorial-h3">{m.title}</h3>
+              <p className="editorial-p">{m.desc}</p>
+            </article>
           ))}
         </div>
 
         <div className="diag-gallery">
-          <Reveal delay={0.05}>
-            <MedicalFigure id="TB_CHEST_XRAY" showPlaceholders={showPlaceholders} />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <MedicalFigure id="TB_CAVITATION" showPlaceholders={showPlaceholders} />
-          </Reveal>
-          <Reveal delay={0.15}>
-            <MedicalFigure id="ZIEHL_NEELSEN_STAIN" showPlaceholders={showPlaceholders} />
-          </Reveal>
+          <MedicalFigure id="TB_CHEST_XRAY" reveal="curtain" />
+          <MedicalFigure id="TB_CAVITATION" reveal="iris" />
+          <MedicalFigure id="ZIEHL_NEELSEN_STAIN" reveal="wipe" />
         </div>
 
         <div className="diag-gallery--secondary">
-          <Reveal delay={0.1}>
-            <MedicalFigure id="GENEXPERT_MACHINE" showPlaceholders={showPlaceholders} />
-          </Reveal>
-          <Reveal delay={0.15}>
-            <MedicalFigure id="TB_DIAGNOSTIC_LAB" showPlaceholders={showPlaceholders} />
-          </Reveal>
+          <MedicalFigure id="GENEXPERT_MACHINE" reveal="curtain" scrubParallax />
+          <MedicalFigure id="TB_DIAGNOSTIC_LAB" reveal="wipe" scrubParallax />
         </div>
       </div>
     </section>

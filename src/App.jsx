@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { PRESENTATION_SECTIONS } from './data/presentationData';
 import { RightNav } from './components/RightNav';
+import { useGsapPresentation } from './hooks/useGsapPresentation';
 import {
   HeroSection,
   UnderstandingSection,
@@ -16,15 +17,18 @@ import {
   DiagnosisSection,
 } from './sections/Part3ClinicalAndDiagnosis';
 import {
+  GratitudeSection,
   TreatmentSection,
   PreventionSection,
-  GratitudeSection,
   ConclusionSection,
 } from './sections/Part4TreatmentAndConclusion';
 
 export default function App() {
+  const rootRef = useRef(null);
   const [activeId, setActiveId] = useState(PRESENTATION_SECTIONS[0].id);
   const [scrollProgress, setScrollProgress] = useState(0);
+
+  useGsapPresentation(rootRef);
 
   const navigateToSection = useCallback((id) => {
     const el = document.getElementById(id);
@@ -33,46 +37,50 @@ export default function App() {
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }, []);
 
-  // Track overall scroll progress and active presentation section
+  // Deterministic scroll-position tracking for both overall progress and active section
   useEffect(() => {
-    const updateScroll = () => {
+    let rafId = 0;
+
+    const updateOnScroll = () => {
+      rafId = 0;
       const doc = document.documentElement;
       const total = doc.scrollHeight - window.innerHeight;
       const ratio = total > 0 ? window.scrollY / total : 0;
       setScrollProgress(Math.min(1, Math.max(0, ratio)));
-    };
 
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    window.addEventListener('resize', updateScroll);
-    return () => {
-      window.removeEventListener('scroll', updateScroll);
-      window.removeEventListener('resize', updateScroll);
-    };
-  }, []);
+      const threshold = window.innerHeight * 0.36;
+      let current = PRESENTATION_SECTIONS[0].id;
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
+      for (const sec of PRESENTATION_SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= threshold) {
+          current = sec.id;
         }
-      },
-      {
-        rootMargin: '-25% 0px -45% 0px',
-        threshold: [0.1, 0.3, 0.6],
       }
-    );
 
-    PRESENTATION_SECTIONS.forEach((sec) => {
-      const el = document.getElementById(sec.id);
-      if (el) observer.observe(el);
-    });
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) {
+        current = PRESENTATION_SECTIONS[PRESENTATION_SECTIONS.length - 1].id;
+      }
 
-    return () => observer.disconnect();
+      setActiveId(current);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    updateOnScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   // Classroom clicker / keyboard presentation support (Left/Right or PageUp/PageDown)
@@ -100,7 +108,7 @@ export default function App() {
   }, [activeId, navigateToSection]);
 
   return (
-    <>
+    <div ref={rootRef}>
       <a href="#hero" className="skip-link">
         Skip to presentation content
       </a>
@@ -127,6 +135,7 @@ export default function App() {
 
       <main className="presentation-main">
         <HeroSection onNavigate={navigateToSection} />
+        <GratitudeSection />
         <UnderstandingSection />
         <NormalPhysiologySection />
         <PathogenesisSection />
@@ -136,9 +145,8 @@ export default function App() {
         <DiagnosisSection />
         <TreatmentSection />
         <PreventionSection />
-        <GratitudeSection />
         <ConclusionSection />
       </main>
-    </>
+    </div>
   );
 }

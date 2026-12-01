@@ -66,7 +66,7 @@ function renderFallbackSvg(id) {
  * or falls back seamlessly to a labeled scientific SVG diagram with identifiable
  * placeholder metadata so the presenter can replace assets easily later.
  */
-export function MedicalFigure({ id, customCaption }) {
+export function MedicalFigure({ id, customCaption, reveal = 'curtain', scrubParallax = false }) {
   const entry = IMAGE_REGISTRY[id];
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -75,24 +75,27 @@ export function MedicalFigure({ id, customCaption }) {
   const hasSuppliedImage = Boolean(entry.src) && !imgFailed;
 
   return (
-    <figure className="med-figure">
+    <figure className="med-figure" {...(scrubParallax ? { 'data-scrub-parallax': 'true' } : {})}>
       <div
         className="med-figure-frame"
+        data-reveal={reveal}
         style={{ aspectRatio: entry.aspectRatio }}
       >
-        {hasSuppliedImage ? (
-          <img
-            src={entry.src}
-            alt={entry.alt}
-            loading="lazy"
-            className="med-figure-img"
-            onError={() => setImgFailed(true)}
-          />
-        ) : (
-          <div className="med-figure-svg-wrap" aria-label={entry.alt}>
-            {renderFallbackSvg(entry.id)}
-          </div>
-        )}
+        <div className="med-figure-media-inner">
+          {hasSuppliedImage ? (
+            <img
+              src={entry.src}
+              alt={entry.alt}
+              loading="lazy"
+              className="med-figure-img"
+              onError={() => setImgFailed(true)}
+            />
+          ) : (
+            <div className="med-figure-svg-wrap" aria-label={entry.alt}>
+              {renderFallbackSvg(entry.id)}
+            </div>
+          )}
+        </div>
       </div>
 
       <figcaption className="med-figure-caption">
