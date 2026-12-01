@@ -182,7 +182,7 @@ export const IMAGE_REGISTRY = {
     id: 'TEACHER_MENTOR',
     placeholderTag: '[IMAGE: TEACHER_MENTOR]',
     suggestedPath: 'public/image-assets/ykyval-taalaibekovna.jpg',
-    src: null,
+    src: '/image-assets/ykyval-taalaibekovna.jpg',
     alt: 'Portrait of Ykyval Taalaibekovna Taalaibekova, Normal Physiology Mentor at AZMU and Best Teacher of Central Asia',
     aspectRatio: '4 / 5',
     caption: 'Ykyval Taalaibekovna Taalaibekova — Normal Physiology Mentor at AZMU · Best Teacher of Central Asia.',
