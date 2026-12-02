@@ -34,6 +34,14 @@ export function HeroSection({ onNavigate }) {
               <span className="hero-meta-value">Group 32</span>
             </div>
             <div>
+              <span className="hero-meta-label">Semester</span>
+              <span className="hero-meta-value">Semester 1</span>
+            </div>
+            <div>
+              <span className="hero-meta-label">Group Leader</span>
+              <span className="hero-meta-value">Tanzil Rizwan</span>
+            </div>
+            <div>
               <span className="hero-meta-label">Subject</span>
               <span className="hero-meta-value">Normal Physiology</span>
             </div>
